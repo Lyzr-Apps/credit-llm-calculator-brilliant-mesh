@@ -1,0 +1,256 @@
+{
+  "agent_name": "Cost Estimator Agent",
+  "agent_id": "694469c9d9c1eef9bdbd3186",
+  "agent_purpose": "Calculate itemized costs and monthly estimates using Lyzr pricing",
+  "description": "Calculates precise costs for Lyzr implementations",
+  "response_schema": {
+    "setup_costs": {
+      "agents": {
+        "count": "number",
+        "cost": "number"
+      },
+      "knowledge_bases": {
+        "count": "number",
+        "cost": "number"
+      },
+      "rai": {
+        "count": "number",
+        "cost": "number"
+      },
+      "tools": {
+        "count": "number",
+        "cost": "number"
+      },
+      "sessions": {
+        "count": "number",
+        "cost": "number"
+      },
+      "total_setup": "number"
+    },
+    "per_interaction_costs": {
+      "kb_retrieval": {
+        "count": "number",
+        "cost": "number"
+      },
+      "api_calls": {
+        "count": "number",
+        "cost": "number"
+      },
+      "memory": {
+        "count": "number",
+        "cost": "number"
+      },
+      "model_tokens": {
+        "model": "string",
+        "input_tokens": "number",
+        "output_tokens": "number",
+        "cost": "number"
+      },
+      "total_per_interaction": "number"
+    },
+    "monthly_estimate": {
+      "interactions": "number",
+      "monthly_cost": "number",
+      "yearly_cost": "number"
+    },
+    "cost_breakdown": [
+      {
+        "component": "string",
+        "cost": "number",
+        "type": "string"
+      }
+    ],
+    "optimization_recommendations": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "setup_costs": {
+      "agents": {
+        "count": 1,
+        "cost": 0.05
+      },
+      "knowledge_bases": {
+        "count": 1,
+        "cost": 1.0
+      },
+      "rai": {
+        "count": 0,
+        "cost": 0
+      },
+      "tools": {
+        "count": 1,
+        "cost": 0.1
+      },
+      "sessions": {
+        "count": 1,
+        "cost": 0.05
+      },
+      "total_setup": 1.2
+    },
+    "per_interaction_costs": {
+      "kb_retrieval": {
+        "count": 1,
+        "cost": 0.05
+      },
+      "api_calls": {
+        "count": 0,
+        "cost": 0
+      },
+      "memory": {
+        "count": 1,
+        "cost": 0.005
+      },
+      "model_tokens": {
+        "model": "gpt-5-mini",
+        "input_tokens": 2000,
+        "output_tokens": 500,
+        "cost": 0.0625
+      },
+      "total_per_interaction": 0.1175
+    },
+    "monthly_estimate": {
+      "interactions": 500,
+      "monthly_cost": 58.75,
+      "yearly_cost": 705.0
+    },
+    "cost_breakdown": [
+      {
+        "component": "Agent Creation (1 agent)",
+        "cost": 0.05,
+        "type": "setup"
+      },
+      {
+        "component": "KB Creation",
+        "cost": 1.0,
+        "type": "setup"
+      },
+      {
+        "component": "Tool Creation",
+        "cost": 0.1,
+        "type": "setup"
+      },
+      {
+        "component": "Session Creation",
+        "cost": 0.05,
+        "type": "setup"
+      },
+      {
+        "component": "KB Retrieval (500 \u00d7 1)",
+        "cost": 25.0,
+        "type": "monthly"
+      },
+      {
+        "component": "Memory (500 \u00d7 1)",
+        "cost": 2.5,
+        "type": "monthly"
+      },
+      {
+        "component": "Model Tokens (GPT-5 Mini, 500 \u00d7 2000 input tokens, 500 \u00d7 500 output tokens)",
+        "cost": 31.25,
+        "type": "monthly"
+      }
+    ],
+    "optimization_recommendations": [
+      "Switch to GPT-5 Nano model to lower model token costs",
+      "Reduce input tokens per interaction if possible",
+      "Minimize unnecessary KB retrievals"
+    ]
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "setup_costs": {
+      "agents": {
+        "count": 1,
+        "cost": 0.05
+      },
+      "knowledge_bases": {
+        "count": 1,
+        "cost": 1.0
+      },
+      "rai": {
+        "count": 0,
+        "cost": 0
+      },
+      "tools": {
+        "count": 1,
+        "cost": 0.1
+      },
+      "sessions": {
+        "count": 1,
+        "cost": 0.05
+      },
+      "total_setup": 1.2
+    },
+    "per_interaction_costs": {
+      "kb_retrieval": {
+        "count": 1,
+        "cost": 0.05
+      },
+      "api_calls": {
+        "count": 0,
+        "cost": 0
+      },
+      "memory": {
+        "count": 1,
+        "cost": 0.005
+      },
+      "model_tokens": {
+        "model": "gpt-5-mini",
+        "input_tokens": 2000,
+        "output_tokens": 500,
+        "cost": 0.0625
+      },
+      "total_per_interaction": 0.1175
+    },
+    "monthly_estimate": {
+      "interactions": 500,
+      "monthly_cost": 58.75,
+      "yearly_cost": 705.0
+    },
+    "cost_breakdown": [
+      {
+        "component": "Agent Creation (1 agent)",
+        "cost": 0.05,
+        "type": "setup"
+      },
+      {
+        "component": "KB Creation",
+        "cost": 1.0,
+        "type": "setup"
+      },
+      {
+        "component": "Tool Creation",
+        "cost": 0.1,
+        "type": "setup"
+      },
+      {
+        "component": "Session Creation",
+        "cost": 0.05,
+        "type": "setup"
+      },
+      {
+        "component": "KB Retrieval (500 \u00d7 1)",
+        "cost": 25.0,
+        "type": "monthly"
+      },
+      {
+        "component": "Memory (500 \u00d7 1)",
+        "cost": 2.5,
+        "type": "monthly"
+      },
+      {
+        "component": "Model Tokens (GPT-5 Mini, 500 \u00d7 2000 input tokens, 500 \u00d7 500 output tokens)",
+        "cost": 31.25,
+        "type": "monthly"
+      }
+    ],
+    "optimization_recommendations": [
+      "Switch to GPT-5 Nano model to lower model token costs",
+      "Reduce input tokens per interaction if possible",
+      "Minimize unnecessary KB retrievals"
+    ]
+  },
+  "test_timestamp": "2025-12-18T20:55:45.651736",
+  "test_passed": false
+}

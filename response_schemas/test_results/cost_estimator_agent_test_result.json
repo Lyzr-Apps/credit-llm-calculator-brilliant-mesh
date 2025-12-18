@@ -1,0 +1,107 @@
+{
+  "agent_name": "Cost Estimator Agent",
+  "agent_id": "694469c9d9c1eef9bdbd3186",
+  "test_message": "Calculate costs for a single support agent with 1 KB, 1 tool, estimated 500 monthly interactions, using GPT-5-mini model with 2000 input tokens and 500 output tokens per interaction",
+  "expected_purpose": "Calculate itemized costs and monthly estimates using Lyzr pricing",
+  "timestamp": "2025-12-18T20:55:45.650950",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "setup_costs": {
+      "agents": {
+        "count": 1,
+        "cost": 0.05
+      },
+      "knowledge_bases": {
+        "count": 1,
+        "cost": 1.0
+      },
+      "rai": {
+        "count": 0,
+        "cost": 0
+      },
+      "tools": {
+        "count": 1,
+        "cost": 0.1
+      },
+      "sessions": {
+        "count": 1,
+        "cost": 0.05
+      },
+      "total_setup": 1.2
+    },
+    "per_interaction_costs": {
+      "kb_retrieval": {
+        "count": 1,
+        "cost": 0.05
+      },
+      "api_calls": {
+        "count": 0,
+        "cost": 0
+      },
+      "memory": {
+        "count": 1,
+        "cost": 0.005
+      },
+      "model_tokens": {
+        "model": "gpt-5-mini",
+        "input_tokens": 2000,
+        "output_tokens": 500,
+        "cost": 0.0625
+      },
+      "total_per_interaction": 0.1175
+    },
+    "monthly_estimate": {
+      "interactions": 500,
+      "monthly_cost": 58.75,
+      "yearly_cost": 705.0
+    },
+    "cost_breakdown": [
+      {
+        "component": "Agent Creation (1 agent)",
+        "cost": 0.05,
+        "type": "setup"
+      },
+      {
+        "component": "KB Creation",
+        "cost": 1.0,
+        "type": "setup"
+      },
+      {
+        "component": "Tool Creation",
+        "cost": 0.1,
+        "type": "setup"
+      },
+      {
+        "component": "Session Creation",
+        "cost": 0.05,
+        "type": "setup"
+      },
+      {
+        "component": "KB Retrieval (500 \u00d7 1)",
+        "cost": 25.0,
+        "type": "monthly"
+      },
+      {
+        "component": "Memory (500 \u00d7 1)",
+        "cost": 2.5,
+        "type": "monthly"
+      },
+      {
+        "component": "Model Tokens (GPT-5 Mini, 500 \u00d7 2000 input tokens, 500 \u00d7 500 output tokens)",
+        "cost": 31.25,
+        "type": "monthly"
+      }
+    ],
+    "optimization_recommendations": [
+      "Switch to GPT-5 Nano model to lower model token costs",
+      "Reduce input tokens per interaction if possible",
+      "Minimize unnecessary KB retrievals"
+    ]
+  },
+  "raw_response": "{\n  \"setup_costs\": {\n    \"agents\": {\"count\": 1, \"cost\": 0.05},\n    \"knowledge_bases\": {\"count\": 1, \"cost\": 1.00},\n    \"rai\": {\"count\": 0, \"cost\": 0},\n    \"tools\": {\"count\": 1, \"cost\": 0.10},\n    \"sessions\": {\"count\": 1, \"cost\": 0.05},\n    \"total_setup\": 1.20\n  },\n  \"per_interaction_costs\": {\n    \"kb_retrieval\": {\"count\": 1, \"cost\": 0.05},\n    \"api_calls\": {\"count\": 0, \"cost\": 0},\n    \"memory\": {\"count\": 1, \"cost\": 0.005},\n    \"model_tokens\": {\n      \"model\": \"gpt-5-mini\",\n      \"input_tokens\": 2000,\n      \"output_tokens\": 500,\n      \"cost\": 0.0625\n    },\n    \"total_per_interaction\": 0.1175\n  },\n  \"monthly_estimate\": {\n    \"interactions\": 500,\n    \"monthly_cost\": 58.75,\n    \"yearly_cost\": 705.00\n  },\n  \"cost_breakdown\": [\n    {\"component\": \"Agent Creation (1 agent)\", \"cost\": 0.05, \"type\": \"setup\"},\n    {\"component\": \"KB Creation\", \"cost\": 1.00, \"type\": \"setup\"},\n    {\"component\": \"Tool Creation\", \"cost\": 0.10, \"type\": \"setup\"},\n    {\"component\": \"Session Creation\", \"cost\": 0.05, \"type\": \"setup\"},\n    {\"component\": \"KB Retrieval (500 \u00d7 1)\", \"cost\": 25.00, \"type\": \"monthly\"},\n    {\"component\": \"Memory (500 \u00d7 1)\", \"cost\": 2.50, \"type\": \"monthly\"},\n    {\n      \"component\": \"Model Tokens (GPT-5 Mini, 500 \u00d7 2000 input tokens, 500 \u00d7 500 output tokens)\",\n      \"cost\": 31.25,\n      \"type\": \"monthly\"\n    }\n  ],\n  \"optimization_recommendations\": [\n    \"Switch to GPT-5 Nano model to lower model token costs\",\n    \"Reduce input tokens per interaction if possible\",\n    \"Minimize unnecessary KB retrievals\"\n  ]\n}"
+}

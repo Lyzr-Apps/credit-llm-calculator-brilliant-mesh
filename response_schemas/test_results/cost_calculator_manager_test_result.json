@@ -1,0 +1,90 @@
+{
+  "agent_name": "Cost Calculator Manager",
+  "agent_id": "694469c878787390cded74e0",
+  "test_message": "I need to build a customer support chatbot that answers from our documentation and creates support tickets in Jira",
+  "expected_purpose": "Orchestrate architecture design and cost estimation workflow, returning complete architecture with itemized costs",
+  "timestamp": "2025-12-18T20:55:32.310822",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "architecture": {
+      "agents": [
+        {
+          "name": "Customer Support Chatbot Agent",
+          "type": "Conversational",
+          "role": "Frontline interface to handle customer queries",
+          "description": "Answers customer support questions by retrieving relevant information from documentation and initiates ticket creation in Jira when needed."
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "name": "Internal Documentation KB",
+          "purpose": "Houses all product and policy documents used to answer customer questions",
+          "estimated_documents": 300
+        }
+      ],
+      "tools": [
+        {
+          "name": "Jira Integration Tool",
+          "purpose": "Creates and updates support tickets in the Jira platform",
+          "estimated_usage": "Approx. 100 tickets per month"
+        }
+      ],
+      "connections": [
+        {
+          "from": "Customer Support Chatbot Agent",
+          "to": "Internal Documentation KB",
+          "interaction_type": "retrieval"
+        },
+        {
+          "from": "Customer Support Chatbot Agent",
+          "to": "Jira Integration Tool",
+          "interaction_type": "API"
+        }
+      ],
+      "summary": "The architecture features a single conversational agent responsible for interacting with customers, answering their queries from a knowledge base containing internal documentation, and creating Jira support tickets when an answer cannot be found or escalation is needed. It integrates a document retrieval flow and a direct action capability via Jira\u2019s API."
+    },
+    "costs": {
+      "setup_costs": {
+        "agent_creation": 50,
+        "kb_creation": 100,
+        "rai_creation": 0,
+        "tool_creation": 40,
+        "session_creation": 10,
+        "total": 200
+      },
+      "per_interaction_costs": {
+        "kb_retrieval": 0.02,
+        "api_light": 0.03,
+        "rai_retrieval": 0,
+        "memory": 0.01,
+        "model_tokens": 0.05,
+        "total": 0.11
+      },
+      "monthly_estimate": {
+        "interactions": 1000,
+        "cost": 110
+      },
+      "breakdown": [
+        "Agent setup (one-time): $50",
+        "Knowledge base upload (one-time, ~300 docs): $100",
+        "Jira tool integration (one-time): $40",
+        "Session setup (one-time): $10",
+        "Per user interaction (estimate): $0.11 (includes doc retrieval, model processing, Jira ticket creation if triggered)",
+        "Estimated monthly usage: 1,000 interactions \u2192 $110/month"
+      ]
+    },
+    "model_recommendation": "Use GPT-3.5 or similar model for high-quality conversational answers and retrieval-augmented generation. If volume is high and cost sensitivity is paramount, consider a lighter model with retrieval.",
+    "optimization_tips": [
+      "Compress large documents and summarize content for faster, cheaper retrieval.",
+      "Automate ticket creation only when needed (e.g., for unanswered or urgent queries) to reduce API calls.",
+      "Monitor usage monthly; if actual interactions are lower than expected, costs will drop accordingly.",
+      "Consider retraining the knowledge base periodically for accuracy but batch updates to avoid multiple upload fees."
+    ]
+  },
+  "raw_response": "{\n  \"architecture\": {\n    \"agents\": [\n      {\n        \"name\": \"Customer Support Chatbot Agent\",\n        \"type\": \"Conversational\",\n        \"role\": \"Frontline interface to handle customer queries\",\n        \"description\": \"Answers customer support questions by retrieving relevant information from documentation and initiates ticket creation in Jira when needed.\"\n      }\n    ],\n    \"knowledge_bases\": [\n      {\n        \"name\": \"Internal Documentation KB\",\n        \"purpose\": \"Houses all product and policy documents used to answer customer questions\",\n        \"estimated_documents\": 300\n      }\n    ],\n    \"tools\": [\n      {\n        \"name\": \"Jira Integration Tool\",\n        \"purpose\": \"Creates and updates support tickets in the Jira platform\",\n        \"estimated_usage\": \"Approx. 100 tickets per month\"\n      }\n    ],\n    \"connections\": [\n      {\n        \"from\": \"Customer Support Chatbot Agent\",\n        \"to\": \"Internal Documentation KB\",\n        \"interaction_type\": \"retrieval\"\n      },\n      {\n        \"from\": \"Customer Support Chatbot Agent\",\n        \"to\": \"Jira Integration Tool\",\n        \"interaction_type\": \"API\"\n      }\n    ],\n    \"summary\": \"The architecture features a single conversational agent responsible for interacting with customers, answering their queries from a knowledge base containing internal documentation, and creating Jira support tickets when an answer cannot be found or escalation is needed. It integrates a document retrieval flow and a direct action capability via Jira\u2019s API.\"\n  },\n  \"costs\": {\n    \"setup_costs\": {\n      \"agent_creation\": 50,\n      \"kb_creation\": 100,\n      \"rai_creation\": 0,\n      \"tool_creation\": 40,\n      \"session_creation\": 10,\n      \"total\": 200\n    },\n    \"per_interaction_costs\": {\n      \"kb_retrieval\": 0.02,\n      \"api_light\": 0.03,\n      \"rai_retrieval\": 0,\n      \"memory\": 0.01,\n      \"model_tokens\": 0.05,\n      \"total\": 0.11\n    },\n    \"monthly_estimate\": {\n      \"interactions\": 1000,\n      \"cost\": 110\n    },\n    \"breakdown\": [\n      \"Agent setup (one-time): $50\",\n      \"Knowledge base upload (one-time, ~300 docs): $100\",\n      \"Jira tool integration (one-time): $40\",\n      \"Session setup (one-time): $10\",\n      \"Per user interaction (estimate): $0.11 (includes doc retrieval, model processing, Jira ticket creation if triggered)\",\n      \"Estimated monthly usage: 1,000 interactions \u2192 $110/month\"\n    ]\n  },\n  \"model_recommendation\": \"Use GPT-3.5 or similar model for high-quality conversational answers and retrieval-augmented generation. If volume is high and cost sensitivity is paramount, consider a lighter model with retrieval.\",\n  \"optimization_tips\": [\n    \"Compress large documents and summarize content for faster, cheaper retrieval.\",\n    \"Automate ticket creation only when needed (e.g., for unanswered or urgent queries) to reduce API calls.\",\n    \"Monitor usage monthly; if actual interactions are lower than expected, costs will drop accordingly.\",\n    \"Consider retraining the knowledge base periodically for accuracy but batch updates to avoid multiple upload fees.\"\n  ]\n}"
+}

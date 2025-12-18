@@ -1,0 +1,49 @@
+{
+  "agent_name": "Architecture Designer Agent",
+  "agent_id": "694469c9f6d93e181164d995",
+  "test_message": "I need to build a customer support chatbot that answers from our documentation and creates support tickets in Jira",
+  "expected_purpose": "Design optimal Lyzr agent architectures with tools, knowledge bases, and connections",
+  "timestamp": "2025-12-18T20:55:38.069476",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "agents": [
+      {
+        "name": "Customer Support Chatbot",
+        "type": "single",
+        "role": "Handles customer queries, answers from documentation, and creates Jira tickets.",
+        "description": "Acts as the primary interface for end-users, retrieving answers from the documentation knowledge base and, when directed, creates and tracks support tickets in Jira.",
+        "model_required": "gpt-5-mini"
+      }
+    ],
+    "knowledge_bases": [
+      {
+        "name": "Product Documentation KB",
+        "purpose": "Stores all product manuals, FAQs, and customer support documentation used for answering user queries.",
+        "estimated_documents": 200,
+        "estimated_tokens_per_retrieval": 1000
+      }
+    ],
+    "tools": [
+      {
+        "name": "Jira",
+        "purpose": "Creates and manages support tickets automatically upon request.",
+        "estimated_calls_per_interaction": 1,
+        "action_names": [
+          "CREATE_TICKET",
+          "GET_TICKET_STATUS"
+        ]
+      }
+    ],
+    "connections": [],
+    "architecture_summary": "A single agent architecture is sufficient because the process flow is straightforward: answer queries using a knowledge base and, if requested, create/support Jira tickets. This minimizes costs and complexity while ensuring efficient customer support. The model size is chosen for cost-effectiveness given the anticipated complexity of interactions.",
+    "estimated_tokens_per_interaction": 2500,
+    "estimated_monthly_interactions": 1500,
+    "requires_rai": true
+  },
+  "raw_response": "{\n  \"agents\": [\n    {\n      \"name\": \"Customer Support Chatbot\",\n      \"type\": \"single\",\n      \"role\": \"Handles customer queries, answers from documentation, and creates Jira tickets.\",\n      \"description\": \"Acts as the primary interface for end-users, retrieving answers from the documentation knowledge base and, when directed, creates and tracks support tickets in Jira.\",\n      \"model_required\": \"gpt-5-mini\"\n    }\n  ],\n  \"knowledge_bases\": [\n    {\n      \"name\": \"Product Documentation KB\",\n      \"purpose\": \"Stores all product manuals, FAQs, and customer support documentation used for answering user queries.\",\n      \"estimated_documents\": 200,\n      \"estimated_tokens_per_retrieval\": 1000\n    }\n  ],\n  \"tools\": [\n    {\n      \"name\": \"Jira\",\n      \"purpose\": \"Creates and manages support tickets automatically upon request.\",\n      \"estimated_calls_per_interaction\": 1,\n      \"action_names\": [\"CREATE_TICKET\", \"GET_TICKET_STATUS\"]\n    }\n  ],\n  \"connections\": [],\n  \"architecture_summary\": \"A single agent architecture is sufficient because the process flow is straightforward: answer queries using a knowledge base and, if requested, create/support Jira tickets. This minimizes costs and complexity while ensuring efficient customer support. The model size is chosen for cost-effectiveness given the anticipated complexity of interactions.\",\n  \"estimated_tokens_per_interaction\": 2500,\n  \"estimated_monthly_interactions\": 1500,\n  \"requires_rai\": true\n}"
+}

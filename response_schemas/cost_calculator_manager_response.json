@@ -1,0 +1,224 @@
+{
+  "agent_name": "Cost Calculator Manager",
+  "agent_id": "694469c878787390cded74e0",
+  "agent_purpose": "Orchestrate architecture design and cost estimation workflow, returning complete architecture with itemized costs",
+  "description": "Manager agent that coordinates architecture design and cost calculation",
+  "response_schema": {
+    "architecture": {
+      "agents": [
+        {
+          "name": "string",
+          "type": "string",
+          "role": "string",
+          "description": "string"
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "name": "string",
+          "purpose": "string",
+          "estimated_documents": "number"
+        }
+      ],
+      "tools": [
+        {
+          "name": "string",
+          "purpose": "string",
+          "estimated_usage": "string"
+        }
+      ],
+      "connections": [
+        {
+          "from": "string",
+          "to": "string",
+          "interaction_type": "string"
+        }
+      ],
+      "summary": "string"
+    },
+    "costs": {
+      "setup_costs": {
+        "agent_creation": "number",
+        "kb_creation": "number",
+        "rai_creation": "number",
+        "tool_creation": "number",
+        "session_creation": "number",
+        "total": "number"
+      },
+      "per_interaction_costs": {
+        "kb_retrieval": "number",
+        "api_light": "number",
+        "rai_retrieval": "number",
+        "memory": "number",
+        "model_tokens": "number",
+        "total": "number"
+      },
+      "monthly_estimate": {
+        "interactions": "number",
+        "cost": "number"
+      },
+      "breakdown": [
+        "string"
+      ]
+    },
+    "model_recommendation": "string",
+    "optimization_tips": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "architecture": {
+      "agents": [
+        {
+          "name": "Customer Support Chatbot Agent",
+          "type": "Conversational",
+          "role": "Frontline interface to handle customer queries",
+          "description": "Answers customer support questions by retrieving relevant information from documentation and initiates ticket creation in Jira when needed."
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "name": "Internal Documentation KB",
+          "purpose": "Houses all product and policy documents used to answer customer questions",
+          "estimated_documents": 300
+        }
+      ],
+      "tools": [
+        {
+          "name": "Jira Integration Tool",
+          "purpose": "Creates and updates support tickets in the Jira platform",
+          "estimated_usage": "Approx. 100 tickets per month"
+        }
+      ],
+      "connections": [
+        {
+          "from": "Customer Support Chatbot Agent",
+          "to": "Internal Documentation KB",
+          "interaction_type": "retrieval"
+        },
+        {
+          "from": "Customer Support Chatbot Agent",
+          "to": "Jira Integration Tool",
+          "interaction_type": "API"
+        }
+      ],
+      "summary": "The architecture features a single conversational agent responsible for interacting with customers, answering their queries from a knowledge base containing internal documentation, and creating Jira support tickets when an answer cannot be found or escalation is needed. It integrates a document retrieval flow and a direct action capability via Jira\u2019s API."
+    },
+    "costs": {
+      "setup_costs": {
+        "agent_creation": 50,
+        "kb_creation": 100,
+        "rai_creation": 0,
+        "tool_creation": 40,
+        "session_creation": 10,
+        "total": 200
+      },
+      "per_interaction_costs": {
+        "kb_retrieval": 0.02,
+        "api_light": 0.03,
+        "rai_retrieval": 0,
+        "memory": 0.01,
+        "model_tokens": 0.05,
+        "total": 0.11
+      },
+      "monthly_estimate": {
+        "interactions": 1000,
+        "cost": 110
+      },
+      "breakdown": [
+        "Agent setup (one-time): $50",
+        "Knowledge base upload (one-time, ~300 docs): $100",
+        "Jira tool integration (one-time): $40",
+        "Session setup (one-time): $10",
+        "Per user interaction (estimate): $0.11 (includes doc retrieval, model processing, Jira ticket creation if triggered)",
+        "Estimated monthly usage: 1,000 interactions \u2192 $110/month"
+      ]
+    },
+    "model_recommendation": "Use GPT-3.5 or similar model for high-quality conversational answers and retrieval-augmented generation. If volume is high and cost sensitivity is paramount, consider a lighter model with retrieval.",
+    "optimization_tips": [
+      "Compress large documents and summarize content for faster, cheaper retrieval.",
+      "Automate ticket creation only when needed (e.g., for unanswered or urgent queries) to reduce API calls.",
+      "Monitor usage monthly; if actual interactions are lower than expected, costs will drop accordingly.",
+      "Consider retraining the knowledge base periodically for accuracy but batch updates to avoid multiple upload fees."
+    ]
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "architecture": {
+      "agents": [
+        {
+          "name": "Customer Support Chatbot Agent",
+          "type": "Conversational",
+          "role": "Frontline interface to handle customer queries",
+          "description": "Answers customer support questions by retrieving relevant information from documentation and initiates ticket creation in Jira when needed."
+        }
+      ],
+      "knowledge_bases": [
+        {
+          "name": "Internal Documentation KB",
+          "purpose": "Houses all product and policy documents used to answer customer questions",
+          "estimated_documents": 300
+        }
+      ],
+      "tools": [
+        {
+          "name": "Jira Integration Tool",
+          "purpose": "Creates and updates support tickets in the Jira platform",
+          "estimated_usage": "Approx. 100 tickets per month"
+        }
+      ],
+      "connections": [
+        {
+          "from": "Customer Support Chatbot Agent",
+          "to": "Internal Documentation KB",
+          "interaction_type": "retrieval"
+        },
+        {
+          "from": "Customer Support Chatbot Agent",
+          "to": "Jira Integration Tool",
+          "interaction_type": "API"
+        }
+      ],
+      "summary": "The architecture features a single conversational agent responsible for interacting with customers, answering their queries from a knowledge base containing internal documentation, and creating Jira support tickets when an answer cannot be found or escalation is needed. It integrates a document retrieval flow and a direct action capability via Jira\u2019s API."
+    },
+    "costs": {
+      "setup_costs": {
+        "agent_creation": 50,
+        "kb_creation": 100,
+        "rai_creation": 0,
+        "tool_creation": 40,
+        "session_creation": 10,
+        "total": 200
+      },
+      "per_interaction_costs": {
+        "kb_retrieval": 0.02,
+        "api_light": 0.03,
+        "rai_retrieval": 0,
+        "memory": 0.01,
+        "model_tokens": 0.05,
+        "total": 0.11
+      },
+      "monthly_estimate": {
+        "interactions": 1000,
+        "cost": 110
+      },
+      "breakdown": [
+        "Agent setup (one-time): $50",
+        "Knowledge base upload (one-time, ~300 docs): $100",
+        "Jira tool integration (one-time): $40",
+        "Session setup (one-time): $10",
+        "Per user interaction (estimate): $0.11 (includes doc retrieval, model processing, Jira ticket creation if triggered)",
+        "Estimated monthly usage: 1,000 interactions \u2192 $110/month"
+      ]
+    },
+    "model_recommendation": "Use GPT-3.5 or similar model for high-quality conversational answers and retrieval-augmented generation. If volume is high and cost sensitivity is paramount, consider a lighter model with retrieval.",
+    "optimization_tips": [
+      "Compress large documents and summarize content for faster, cheaper retrieval.",
+      "Automate ticket creation only when needed (e.g., for unanswered or urgent queries) to reduce API calls.",
+      "Monitor usage monthly; if actual interactions are lower than expected, costs will drop accordingly.",
+      "Consider retraining the knowledge base periodically for accuracy but batch updates to avoid multiple upload fees."
+    ]
+  },
+  "test_timestamp": "2025-12-18T20:55:32.311706",
+  "test_passed": false
+}
